@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: mediconnect
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/mediconnect?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&allowMultiQueries=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+resend:
+  api-key: ${RESEND_API_KEY}
+  api-url: ${RESEND_API_URL:https://api.resend.com/emails}
+  from-email: ${RESEND_FROM_EMAIL:onboarding@resend.dev}
+  from-name: ${RESEND_FROM_NAME:MediConnect}
+
+server:
+  port: ${PORT:8082}
+  servlet:
+    context-path: /
+
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-change-in-production-minimum-256-bits-long}
+  expiration: 86400000
+
+groq:
+  api-key: ${GROQ_API_KEY:sk-placeholder-key}
+  api-url: ${GROQ_API_URL:https://api.groq.com/openai/v1/chat/completions}
+
+logging:
+  level:
+    root: INFO
+    com.mediconnect: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
